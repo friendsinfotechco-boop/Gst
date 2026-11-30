@@ -1,0 +1,249 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated business user profile for multi-user isolation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "activeCompanyId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "Company": {
+      "title": "Company",
+      "description": "Business entity profile with GSTIN, state code, bank details, logo, and document prefixes",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "gstin": { "type": "string" },
+        "pan": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "stateName": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "bankName": { "type": "string" },
+        "accountHolder": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "ifscCode": { "type": "string" },
+        "branchName": { "type": "string" },
+        "upiId": { "type": "string" },
+        "logoBase64": { "type": "string" },
+        "invoicePrefix": { "type": "string" },
+        "quotationPrefix": { "type": "string" },
+        "purchasePrefix": { "type": "string" },
+        "nextInvoiceNumber": { "type": "integer" },
+        "nextQuotationNumber": { "type": "integer" },
+        "nextPurchaseNumber": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "stateCode", "stateName", "invoicePrefix", "quotationPrefix", "purchasePrefix", "nextInvoiceNumber", "nextQuotationNumber", "nextPurchaseNumber", "createdAt", "updatedAt"]
+    },
+    "Party": {
+      "title": "Party",
+      "description": "Customer or supplier ledger account with GSTIN and Place of Supply state",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyId": { "type": "string" },
+        "name": { "type": "string" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER", "BOTH"] },
+        "gstin": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "stateName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "billingAddress": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "openingBalance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "companyId", "name", "partyType", "stateCode", "stateName", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Product or service item with HSN/SAC code, GST rate, pricing, and stock levels",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyId": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "unit": { "type": "string" },
+        "category": { "type": "string" },
+        "salePrice": { "type": "number" },
+        "purchasePrice": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "cessRate": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "minStockAlert": { "type": "number" },
+        "taxInclusive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "companyId", "name", "hsnCode", "unit", "salePrice", "purchasePrice", "gstRate", "currentStock", "minStockAlert", "taxInclusive", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Audit log of stock additions, deductions, and adjustments",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemName": { "type": "string" },
+        "movementType": { "type": "string", "enum": ["STOCK_IN", "STOCK_OUT", "ADJUSTMENT", "SALE_INVOICE", "PURCHASE_ENTRY"] },
+        "quantityDelta": { "type": "number" },
+        "balanceAfter": { "type": "number" },
+        "referenceNo": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "companyId", "itemId", "itemName", "movementType", "quantityDelta", "balanceAfter", "createdAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "GST Sales Tax Invoice with B2B/B2C classification and separate CGST/SGST/IGST totals",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "dateMillis": { "type": "integer" },
+        "dueDateMillis": { "type": "integer" },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "partyGstin": { "type": "string" },
+        "placeOfSupplyCode": { "type": "string" },
+        "placeOfSupplyName": { "type": "string" },
+        "supplyCategory": { "type": "string", "enum": ["B2B", "B2C"] },
+        "interState": { "type": "boolean" },
+        "reverseCharge": { "type": "boolean" },
+        "items": { "type": "array" },
+        "taxableTotal": { "type": "number" },
+        "cgstTotal": { "type": "number" },
+        "sgstTotal": { "type": "number" },
+        "igstTotal": { "type": "number" },
+        "cessTotal": { "type": "number" },
+        "roundOff": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PARTIAL", "UNPAID"] },
+        "notes": { "type": "string" },
+        "sourceQuotationId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "companyId", "invoiceNumber", "dateMillis", "partyName", "placeOfSupplyCode", "placeOfSupplyName", "supplyCategory", "interState", "reverseCharge", "items", "taxableTotal", "cgstTotal", "sgstTotal", "igstTotal", "cessTotal", "roundOff", "grandTotal", "paidAmount", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "GST Sales Quotation convertible to Tax Invoice",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyId": { "type": "string" },
+        "quotationNumber": { "type": "string" },
+        "dateMillis": { "type": "integer" },
+        "validUntilMillis": { "type": "integer" },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "partyGstin": { "type": "string" },
+        "placeOfSupplyCode": { "type": "string" },
+        "placeOfSupplyName": { "type": "string" },
+        "interState": { "type": "boolean" },
+        "items": { "type": "array" },
+        "taxableTotal": { "type": "number" },
+        "cgstTotal": { "type": "number" },
+        "sgstTotal": { "type": "number" },
+        "igstTotal": { "type": "number" },
+        "cessTotal": { "type": "number" },
+        "roundOff": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "status": { "type": "string", "enum": ["DRAFT", "SENT", "ACCEPTED", "CONVERTED"] },
+        "convertedInvoiceId": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "companyId", "quotationNumber", "dateMillis", "partyName", "placeOfSupplyCode", "placeOfSupplyName", "interState", "items", "taxableTotal", "cgstTotal", "sgstTotal", "igstTotal", "cessTotal", "roundOff", "grandTotal", "status", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "GST Inward Purchase Bill for GSTR-2, Input Tax Credit (ITC), and stock addition",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyId": { "type": "string" },
+        "billNumber": { "type": "string" },
+        "supplierInvoiceNo": { "type": "string" },
+        "dateMillis": { "type": "integer" },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "partyGstin": { "type": "string" },
+        "placeOfSupplyCode": { "type": "string" },
+        "placeOfSupplyName": { "type": "string" },
+        "supplyCategory": { "type": "string", "enum": ["B2B", "B2C"] },
+        "interState": { "type": "boolean" },
+        "itcEligible": { "type": "boolean" },
+        "items": { "type": "array" },
+        "taxableTotal": { "type": "number" },
+        "cgstTotal": { "type": "number" },
+        "sgstTotal": { "type": "number" },
+        "igstTotal": { "type": "number" },
+        "cessTotal": { "type": "number" },
+        "roundOff": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "PARTIAL", "UNPAID"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "companyId", "billNumber", "supplierInvoiceNo", "dateMillis", "partyName", "placeOfSupplyCode", "placeOfSupplyName", "supplyCategory", "interState", "itcEligible", "items", "taxableTotal", "cgstTotal", "sgstTotal", "igstTotal", "cessTotal", "roundOff", "grandTotal", "paidAmount", "paymentStatus", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile"
+    },
+    "/users/{userId}/companies/{companyId}": {
+      "schema": { "$ref": "#/entities/Company" },
+      "description": "User-owned business entities"
+    },
+    "/users/{userId}/companies/{companyId}/parties/{partyId}": {
+      "schema": { "$ref": "#/entities/Party" },
+      "description": "Customers and suppliers for a company"
+    },
+    "/users/{userId}/companies/{companyId}/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Inventory catalog items and stock levels"
+    },
+    "/users/{userId}/companies/{companyId}/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Stock audit movements"
+    },
+    "/users/{userId}/companies/{companyId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "GST tax invoices"
+    },
+    "/users/{userId}/companies/{companyId}/quotations/{quotationId}": {
+      "schema": { "$ref": "#/entities/Quotation" },
+      "description": "Sales quotations"
+    },
+    "/users/{userId}/companies/{companyId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Inward purchase bills and ITC entries"
+    }
+  }
+}

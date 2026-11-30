@@ -1,0 +1,6 @@
+{
+  "name": "TaxLedger",
+  "description": "Multi-company GST billing, inventory, quotations, purchase entry, and GSTR-1/2/3B reporting software.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
