@@ -94,7 +94,7 @@ if (!file("google-services.json").exists()) {
       )
     }
   }
-  android.sourceSets.getByName("main").res.srcDir(fallbackResDir)
+  android.sourceSets.getByName("main").res.srcDir(fallbackResDir.get().asFile)
   tasks.named("preBuild").configure { dependsOn(generateFallbackGoogleClientId) }
 }
 
