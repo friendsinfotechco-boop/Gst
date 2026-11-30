@@ -90,7 +90,11 @@ if (!file("google-services.json").exists()) {
       val valuesDir = fallbackResDir.get().dir("values").asFile
       valuesDir.mkdirs()
       valuesDir.resolve("google_client_id.xml").writeText(
-        """<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <string name="default_web_client_id" translatable="false"></string>\n</resources>\n"""
+        """<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_web_client_id" translatable="false"></string>
+</resources>
+"""
       )
     }
   }
